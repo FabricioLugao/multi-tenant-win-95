@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área de Trabalho - Multi Tenant Demo</title>
+    <link rel="stylesheet" href="https://unpkg.com/98.css">
+    <style>
+        body {
+            background-color: #008080;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: 0;
+        }
+
+        /* Área de trabalho */
+        .desktop {
+            flex-grow: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            padding: 20px;
+            gap: 30px;
+            position: relative;
+            flex-direction: column;
+        }
+
+        /* Ícone estilo Windows 98 */
+        .icon {
+            width: 80px;
+            text-align: center;
+            color: white;
+            font-family: 'MS Sans Serif', sans-serif;
+            cursor: default;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .icon img {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 5px;
+            image-rendering: pixelated;
+        }
+
+        .icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px dotted white;
+        }
+
+        /* Lixeira fixa */
+        .recycle-bin {
+            position: fixed;
+            bottom: 50px;
+            /* fica acima da taskbar */
+            right: 30px;
+            text-align: center;
+        }
+
+        /* Barra de tarefas inferior */
+        .taskbar {
+            background-color: silver;
+            display: flex;
+            align-items: center;
+            padding: 2px 4px;
+            border-top: 2px solid white;
+            box-shadow: inset 1px 1px #808080;
+            height: 28px;
+        }
+
+        .start-button {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'MS Sans Serif', sans-serif;
+            font-weight: bold;
+        }
+
+        .start-button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .clock {
+            margin-left: auto;
+            font-family: 'MS Sans Serif', sans-serif;
+            padding: 0 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="desktop" id="desktop"></div>
+
+    <!-- Ícone fixo da lixeira -->
+    <a href="#" class="icon recycle-bin">
+        <img src="https://win98icons.alexmeub.com/icons/png/recycle_bin_empty-5.png" alt="Lixeira">
+        <div>Lixeira</div>
+    </a>
+
+    <div class="taskbar">
+        <button class="start-button">
+            <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" alt="Start">
+            Iniciar
+        </button>
+        <div class="clock" id="clock"></div>
+    </div>
+
+    <script>
+        const tenants = [
+            { id: "empresaA", nome: "TechNova Soluções", icon: "https://win98icons.alexmeub.com/icons/png/directory_open_cool-0.png" },
+            { id: "empresaB", nome: "EduPro Sistemas", icon: "https://win98icons.alexmeub.com/icons/png/directory_open_cool-0.png" },
+            { id: "empresaC", nome: "HealthCore Tecnologia", icon: "https://win98icons.alexmeub.com/icons/png/directory_open_cool-0.png" },
+        ];
+
+        const desktop = document.getElementById("desktop");
+
+        tenants.forEach(t => {
+            const link = document.createElement("a");
+            link.href = `detalhes?tenant=${t.id}`;
+            link.className = "icon";
+            link.innerHTML = `
+        <img src="${t.icon}" alt="${t.nome}">
+        <div>${t.nome}</div>
+      `;
+            desktop.appendChild(link);
+        });
+
+        function atualizarHora() {
+            const agora = new Date();
+            const horas = agora.getHours().toString().padStart(2, '0');
+            const minutos = agora.getMinutes().toString().padStart(2, '0');
+            document.getElementById('clock').innerText = `${horas}:${minutos}`;
+        }
+
+        setInterval(atualizarHora, 100);
+        atualizarHora();
+    </script>
+</body>
+
+</html>

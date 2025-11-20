@@ -1,0 +1,2 @@
+Executar projeto:
+serve .
